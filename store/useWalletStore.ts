@@ -1,3 +1,4 @@
+import { DEFAULT_CHAIN_ID } from '../core/web3/chains';
 import { create } from 'zustand';
 import {
     generateNewWallet,
@@ -12,10 +13,14 @@ import {
 
 interface WalletState {
     address: string | null;
-    mnemonic: string | null; // Kept in memory only when unlocked
+    mnemonic: string | null;
     hasWallet: boolean;
     isLocked: boolean;
     isLoading: boolean;
+    activeChainId: number;
+    setActiveChain: (chainId: number) => void;
+
+
 
     checkExistingWallet: () => Promise<void>;
     createWallet: () => Promise<string>;
@@ -31,6 +36,9 @@ export const useWalletStore = create<WalletState>((set) => ({
     hasWallet: false,
     isLocked: true,
     isLoading: true,
+    activeChainId: DEFAULT_CHAIN_ID,
+    setActiveChain: (chainId: number) => set({ activeChainId: chainId }),
+
 
     checkExistingWallet: async () => {
         set({ isLoading: true });
