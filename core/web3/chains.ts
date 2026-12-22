@@ -23,7 +23,7 @@ export const SUPPORTED_CHAINS: Record<number, ChainConfig> = {
         name: 'Polygon Amoy',
         shortName: 'Amoy',
         symbol: 'POL',
-        rpcUrl: 'https://rpc-amoy.polygon.technology',
+        rpcUrl: 'https://polygon-amoy-bor-rpc.publicnode.com',
         explorerUrl: 'https://amoy.polygonscan.com',
         accentColor: '#8247E5',
     },
