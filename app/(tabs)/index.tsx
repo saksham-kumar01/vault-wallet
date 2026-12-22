@@ -13,6 +13,8 @@ import {
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import { useWalletStore } from '../../store/useWalletStore';
+import { usePriceStore } from '../../store/usePriceStore';
+import { startPriceStream } from '../../services/priceSocket';
 import { CHAIN_LIST, SUPPORTED_CHAINS } from '../../core/web3/chains';
 import { fetchNativeBalance } from '../../core/web3/rpcClient';
 
@@ -33,15 +35,23 @@ export default function WalletScreen() {
     resetWallet,
   } = useWalletStore();
 
+  const tickers = usePriceStore((s) => s.tickers);
+
   const [importText, setImportText] = useState('');
   const [showSeed, setShowSeed] = useState(false);
   const [balance, setBalance] = useState<string>('0.0000');
   const [fetchingBalance, setFetchingBalance] = useState(false);
 
   const activeChain = SUPPORTED_CHAINS[activeChainId];
+  const liveTicker = tickers[activeChain.symbol];
+  const numericBalance = parseFloat(balance) || 0;
+  const usdValue = liveTicker
+    ? (numericBalance * liveTicker.price).toFixed(2)
+    : '0.00';
 
   useEffect(() => {
     checkExistingWallet();
+    startPriceStream();
   }, []);
 
   const loadBalance = useCallback(async () => {
@@ -184,6 +194,13 @@ export default function WalletScreen() {
           </Text>
         )}
 
+        <Text style={styles.usdText}>
+          ≈ ${usdValue} USD
+          {liveTicker
+            ? `  •  1 ${activeChain.symbol} = $${liveTicker.price.toLocaleString()}`
+            : ''}
+        </Text>
+
         <Pressable
           style={styles.addressPill}
           onPress={async () => {
@@ -249,8 +266,9 @@ const styles = StyleSheet.create({
   chainPillText: { color: '#fff', fontSize: 13, fontWeight: '600' },
   balanceCard: { backgroundColor: '#18181b', borderRadius: 20, padding: 24, alignItems: 'center', marginBottom: 20, borderWidth: 1, borderColor: '#27272a' },
   networkLabel: { color: '#a1a1aa', fontSize: 13, fontWeight: '600', marginBottom: 8 },
-  balanceText: { color: '#fff', fontSize: 38, fontWeight: '700', marginBottom: 14 },
+  balanceText: { color: '#fff', fontSize: 38, fontWeight: '700', marginBottom: 6 },
   symbolText: { color: '#94a3b8', fontSize: 20, fontWeight: '600' },
+  usdText: { color: '#94a3b8', fontSize: 14, marginBottom: 16 },
   addressPill: { backgroundColor: '#27272a', paddingHorizontal: 14, paddingVertical: 6, borderRadius: 16 },
   addressPillText: { color: '#e2e8f0', fontSize: 13, fontFamily: 'monospace' },
   card: { backgroundColor: '#18181b', borderRadius: 16, padding: 16, marginBottom: 16, borderWidth: 1, borderColor: '#27272a' },
