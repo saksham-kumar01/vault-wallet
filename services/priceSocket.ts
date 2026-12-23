@@ -1,20 +1,32 @@
 import { usePriceStore } from '../store/usePriceStore';
 
 const STREAMS = [
-    'ethusdt@ticker',
-    'polusdt@ticker',
     'btcusdt@ticker',
+    'ethusdt@ticker',
     'solusdt@ticker',
+    'bnbusdt@ticker',
+    'xrpusdt@ticker',
+    'dogeusdt@ticker',
+    'adausdt@ticker',
+    'avaxusdt@ticker',
+    'linkusdt@ticker',
+    'polusdt@ticker',
     'arbusdt@ticker',
 ];
 
 const WS_URL = `wss://stream.binance.com:9443/stream?streams=${STREAMS.join('/')}`;
 
 const PAIR_TO_SYMBOL: Record<string, string> = {
-    ETHUSDT: 'ETH',
-    POLUSDT: 'POL',
     BTCUSDT: 'BTC',
+    ETHUSDT: 'ETH',
     SOLUSDT: 'SOL',
+    BNBUSDT: 'BNB',
+    XRPUSDT: 'XRP',
+    DOGEUSDT: 'DOGE',
+    ADAUSDT: 'ADA',
+    AVAXUSDT: 'AVAX',
+    LINKUSDT: 'LINK',
+    POLUSDT: 'POL',
     ARBUSDT: 'ARB',
 };
 
