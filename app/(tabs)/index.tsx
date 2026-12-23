@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { router } from 'expo-router';
 import {
   ActivityIndicator,
   Alert,
@@ -214,6 +215,22 @@ export default function WalletScreen() {
           }}
         >
           <Text style={styles.addressPillText}>{shortAddress} • Copy</Text>
+        </Pressable>
+      </View>
+
+      {/* Send / Receive Actions */}
+      <View style={{ flexDirection: 'row', gap: 12, marginBottom: 20 }}>
+        <Pressable
+          style={[styles.primaryBtn, { flex: 1 }]}
+          onPress={() => router.push('/send')}
+        >
+          <Text style={styles.btnText}>Send</Text>
+        </Pressable>
+        <Pressable
+          style={[styles.secondaryBtn, { flex: 1, marginTop: 0, backgroundColor: '#10b981' }]}
+          onPress={() => router.push('/receive')}
+        >
+          <Text style={styles.btnText}>Receive</Text>
         </Pressable>
       </View>
 
